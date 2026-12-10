@@ -1,5 +1,15 @@
 import { content, links, type Lang } from "../content";
 
+/** Selo com as iniciais enquanto a empresa não tem logo em /public/logos. */
+function initials(company: string): string {
+  return company
+    .split(/[\s—.-]+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+}
+
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
   const c = content[lang];
@@ -60,12 +70,24 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           <ol className="timeline">
             {c.experience.jobs.map((job) => (
               <li key={job.company} className="job">
-                <div className="job-head">
-                  <h3>{job.company}</h3>
-                  <span className="period">{job.period}</span>
+                <div className="job-side">
+                  <div className="job-side-inner">
+                    <h3>
+                      {job.logo ? (
+                        <img className="logo" src={job.logo} alt="" width={28} height={28} />
+                      ) : (
+                        <span className="logo mono" aria-hidden="true">
+                          {initials(job.company)}
+                        </span>
+                      )}
+                      <span>{job.company}</span>
+                    </h3>
+                    <p className="period">{job.period}</p>
+                    <p className="place">{job.place}</p>
+                  </div>
                 </div>
+                <div className="job-body">
                 <p className="role">{job.role}</p>
-                <p className="place">{job.place}</p>
                 <p className="blurb">{job.blurb}</p>
                 <ul className="bullets">
                   {job.bullets.map((b) => (
@@ -77,6 +99,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
+                </div>
               </li>
             ))}
           </ol>

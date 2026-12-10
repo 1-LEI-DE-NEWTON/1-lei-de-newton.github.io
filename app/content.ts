@@ -9,6 +9,7 @@ export type Job = {
   place: string;
   bullets: string[];
   tags: string[];
+  logo?: string;
 };
 
 export type Project = {
@@ -73,6 +74,7 @@ export const content: Record<Lang, Content> = {
       jobs: [
         {
           company: "M. Dias Branco",
+          logo: "/logos/mdias.png",
           blurb: "One of Brazil's largest food companies and the national leader in pasta and biscuits.",
           role: "AI Engineer",
           period: "12/2026 – Present",
@@ -86,7 +88,8 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "LASIC — IFCE",
-          blurb: "Systems and Computational Intelligence Laboratory, building software and AI for public and private partners.",
+          logo: "/logos/lasic.png",
+          blurb: "A research and technology center within a Brazilian Federal Institute, building software and AI solutions for public and private partners.",
           role: "Senior Software Engineer | Full-Stack & DevOps",
           period: "04/2024 – Present",
           place: "Maracanaú, Brazil · Remote",
@@ -100,6 +103,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "CNPq",
+          logo: "/logos/cnpq.png",
           blurb: "Research project building an AI assistant over regulatory and organizational documents, with open models on-premises.",
           role: "Lead Research Developer | AI Engineering",
           period: "09/2025 – 12/2026",
@@ -113,6 +117,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "SAACI Labs",
+          logo: "/logos/saaci.svg",
           blurb: "Independent software studio building AI products and deploying them alongside clients.",
           role: "Founder & Forward Deployed Engineer",
           period: "03/2026 – Present",
@@ -126,6 +131,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "GT Group",
+          logo: "/logos/gtgroup.png",
           blurb: "Consulting firm specialized in innovation tax incentives (Lei do Bem) and R&D funding.",
           role: "Scientific Consultant & Data Engineer | ETL & Automation",
           period: "04/2023 – 03/2024",
@@ -137,7 +143,8 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "NDS — IFCE",
-          blurb: "Software Development Center of IFCE.",
+          logo: "/logos/nds.png",
+          blurb: "A software development center within a Brazilian Federal Institute, delivering systems for the institution.",
           role: "Backend Developer | Intern",
           period: "09/2022 – 04/2023",
           place: "Maracanaú, Brazil · On-site",
@@ -238,6 +245,7 @@ export const content: Record<Lang, Content> = {
       jobs: [
         {
           company: "M. Dias Branco",
+          logo: "/logos/mdias.png",
           blurb: "Uma das maiores empresas de alimentos do Brasil e líder nacional em massas e biscoitos.",
           role: "AI Engineer",
           period: "12/2026 – Atual",
@@ -251,7 +259,8 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "LASIC — IFCE",
-          blurb: "Laboratório de Sistemas e Inteligência Computacional, que desenvolve software e IA para parceiros públicos e privados.",
+          logo: "/logos/lasic.png",
+          blurb: "Centro de pesquisa e tecnologia de um Instituto Federal brasileiro, que desenvolve soluções de software e IA para parceiros públicos e privados.",
           role: "Senior Software Engineer | Full-Stack & DevOps",
           period: "04/2024 – Atual",
           place: "Maracanaú · Remoto",
@@ -265,6 +274,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "CNPq",
+          logo: "/logos/cnpq.png",
           blurb: "Projeto de pesquisa de um assistente de IA sobre documentos regulatórios e organizacionais, com modelos abertos on-premises.",
           role: "Lead Research Developer | AI Engineering",
           period: "09/2025 – 12/2026",
@@ -278,6 +288,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "SAACI Labs",
+          logo: "/logos/saaci.svg",
           blurb: "Estúdio independente de software que constrói produtos de IA e os implanta junto aos clientes.",
           role: "Founder & Forward Deployed Engineer",
           period: "03/2026 – Atual",
@@ -291,6 +302,7 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "GT Group",
+          logo: "/logos/gtgroup.png",
           blurb: "Consultoria em incentivos fiscais à inovação (Lei do Bem) e fomento a P&D.",
           role: "Scientific Consultant & Data Engineer | ETL & Automation",
           period: "04/2023 – 03/2024",
@@ -302,7 +314,8 @@ export const content: Record<Lang, Content> = {
         },
         {
           company: "NDS — IFCE",
-          blurb: "Núcleo de Desenvolvimento de Software do IFCE.",
+          logo: "/logos/nds.png",
+          blurb: "Núcleo de desenvolvimento de software de um Instituto Federal brasileiro, que entrega sistemas para a instituição.",
           role: "Backend Developer | Estágio",
           period: "09/2022 – 04/2023",
           place: "Maracanaú · Presencial",

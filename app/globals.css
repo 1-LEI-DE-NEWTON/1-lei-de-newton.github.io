@@ -33,7 +33,7 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 8px 12px; border-radius: 8px; z-index: 10; }
 .skip:focus { left: 8px; }
 
@@ -65,20 +65,34 @@ a:hover { text-decoration: underline; }
 .muted { color: var(--muted); margin: 0; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; color: var(--accent); margin: 0 0 4px; }
 
-.timeline { list-style: none; padding: 0; margin: 0; counter-reset: job; }
-.job { position: relative; padding: 0 0 36px 32px; border-left: 2px solid var(--line); margin-left: 8px; }
-.job:last-child { padding-bottom: 0; }
-.job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
-.job h3 { margin: 0; font-size: 1.2rem; }
-.period { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
-.role { margin: 2px 0 0; font-weight: 600; }
-.place { margin: 0; color: var(--muted); font-size: .9rem; }
-.blurb { margin: 6px 0 0; color: var(--muted); font-style: italic; font-size: .95rem; }
-.bullets { margin: 12px 0 0; padding-left: 18px; }
-.bullets li { margin: 6px 0; }
+.timeline { list-style: none; padding: 0; margin: 8px 0 0; }
+.job { display: grid; grid-template-columns: 240px 1fr; }
+.job-side { padding: 0 28px 0 0; text-align: right; }
+.job-side-inner { position: sticky; top: 84px; padding-bottom: 24px; }
+.job-side h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.job-side h3 span:last-child { text-align: right; }
+.logo { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; flex: none; }
+.logo.mono { display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: .62rem; font-weight: 800; letter-spacing: .02em; }
+.period { margin: 6px 0 0; color: var(--muted); font: .85rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.place { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
+.job-body { position: relative; border-left: 1.5px solid var(--line); padding: 0 0 56px 44px; }
+.job:last-child .job-body { padding-bottom: 8px; }
+.job-body::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.role { margin: 0; font-weight: 650; font-size: 1.2rem; line-height: 1.35; }
+.blurb { margin: 8px 0 0; color: var(--muted); font-size: .98rem; }
+.bullets { list-style: none; margin: 16px 0 0; padding: 0; }
+.bullets li { position: relative; margin: 10px 0; padding-left: 26px; }
+.bullets li::before { content: "▸"; position: absolute; left: 2px; top: 0; color: var(--accent); }
+@media (max-width: 760px) {
+  .job { grid-template-columns: 1fr; }
+  .job-side { text-align: left; padding: 0 0 10px 0; }
+  .job-side-inner { position: static; padding: 0; }
+  .job-side h3 { justify-content: flex-start; }
+  .job-side h3 span:last-child { text-align: left; }
+  .job-body { padding-left: 24px; padding-bottom: 40px; }
+}
 .tags { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.tags li { background: var(--chip); color: var(--muted); font-size: .78rem; padding: 3px 10px; border-radius: 999px; }
+.tags li { border: 1px solid var(--line); background: var(--card); color: var(--muted); font: .76rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 4px 10px; border-radius: 6px; }
 
 .featured { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
 @media (max-width: 760px) { .featured { grid-template-columns: 1fr; } }
