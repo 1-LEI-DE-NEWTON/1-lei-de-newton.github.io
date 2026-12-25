@@ -1,4 +1,4 @@
-import { content, links, type Lang } from "../content";
+import { content, links, type Lang, type Project } from "../content";
 
 /** Selo com as iniciais enquanto a empresa não tem logo em /public/logos. */
 function initials(company: string): string {
@@ -8,6 +8,61 @@ function initials(company: string): string {
     .slice(0, 2)
     .map((w) => w[0])
     .join("");
+}
+
+function Metrics({ items }: { items: Project["metrics"] }) {
+  if (items.length === 0) return null;
+  return (
+    <dl className="metrics">
+      {items.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="tags">
+      {items.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Cards({ projects }: { projects: Project[] }) {
+  return (
+    <div className="grid">
+      {projects.map((p) => (
+        <article key={p.name} className="project">
+          {p.shots && (
+            <div className="shots">
+              {p.shots.map((src) => (
+                <img key={src} src={src} alt="" width={600} height={1298} loading="lazy" />
+              ))}
+            </div>
+          )}
+          <h3>
+            {p.url ? (
+              <a href={p.url} target="_blank" rel="noreferrer">
+                {p.name} ↗
+              </a>
+            ) : (
+              p.name
+            )}
+          </h3>
+          <p className="tagline">{p.tagline}</p>
+          <p>{p.description}</p>
+          <Metrics items={p.metrics} />
+          <Tags items={p.tags} />
+        </article>
+      ))}
+    </div>
+  );
 }
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
@@ -27,7 +82,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           </a>
           <nav aria-label="Main">
             <a href="#experience">{c.nav.experience}</a>
-            <a href="#projects">{c.nav.projects}</a>
             <a href="#about">{c.nav.about}</a>
             <a href="#contact">{c.nav.contact}</a>
           </nav>
@@ -99,88 +153,60 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
+                {job.company === "SAACI Labs" && (
+                  <div id="projects" className="within">
+                    <article className="featured">
+                      <div className="featured-text">
+                        <h3>{f.project.name}</h3>
+                        <p className="tagline">{f.project.tagline}</p>
+                        <p>{f.project.description}</p>
+                        <Metrics items={f.project.metrics} />
+                        <Tags items={f.project.tags} />
+                      </div>
+                      <figure className="mock" aria-label={f.caption}>
+                        <ol className="steps">
+                          {f.steps.map((s, i) => (
+                            <li key={s} style={{ animationDelay: `${i * 0.6}s` }}>
+                              <span>{i + 1}</span>
+                              {s}
+                            </li>
+                          ))}
+                        </ol>
+                        <div className="card">
+                          <div className="card-head">
+                            <div>
+                              <strong>{f.mock.job}</strong>
+                              <small>{f.mock.company}</small>
+                            </div>
+                            <span className="score">{f.mock.score}</span>
+                          </div>
+                          <ul className="reasons">
+                            {f.mock.reasons.map((r) => (
+                              <li key={r}>{r}</li>
+                            ))}
+                          </ul>
+                          <p className="resume">{f.mock.resume}</p>
+                          <p className="status">
+                            <span className="dot" /> {f.mock.status}
+                          </p>
+                        </div>
+                        <figcaption>{f.caption}</figcaption>
+                      </figure>
+                    </article>
+                    <Cards projects={c.products} />
+                    <h4>{c.games.title}</h4>
+                    <Cards projects={c.games.projects} />
+                  </div>
+                )}
+                {job.company === "CNPq" && (
+                  <div className="within">
+                    <Cards projects={[c.research]} />
+                  </div>
+                )}
                 </div>
               </li>
             ))}
           </ol>
-        </section>
-
-        <section id="projects" className="section">
-          <p className="eyebrow">{f.label}</p>
-          <p className="muted">{f.subtitle}</p>
-          <article className="featured">
-            <div className="featured-text">
-              <h3>{f.project.name}</h3>
-              <p className="tagline">{f.project.tagline}</p>
-              <p>{f.project.description}</p>
-              <dl className="metrics">
-                {f.project.metrics.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className="tags">
-                {f.project.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-            <figure className="mock" aria-label={f.caption}>
-              <ol className="steps">
-                {f.steps.map((s, i) => (
-                  <li key={s} style={{ animationDelay: `${i * 0.6}s` }}>
-                    <span>{i + 1}</span>
-                    {s}
-                  </li>
-                ))}
-              </ol>
-              <div className="card">
-                <div className="card-head">
-                  <div>
-                    <strong>{f.mock.job}</strong>
-                    <small>{f.mock.company}</small>
-                  </div>
-                  <span className="score">{f.mock.score}</span>
-                </div>
-                <ul className="reasons">
-                  {f.mock.reasons.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-                <p className="resume">{f.mock.resume}</p>
-                <p className="status">
-                  <span className="dot" /> {f.mock.status}
-                </p>
-              </div>
-              <figcaption>{f.caption}</figcaption>
-            </figure>
-          </article>
-
-          <h2 className="sub">{c.others.title}</h2>
-          <div className="grid">
-            {c.others.projects.map((p) => (
-              <article key={p.name} className="project">
-                <h3>{p.name}</h3>
-                <p className="tagline">{p.tagline}</p>
-                <p>{p.description}</p>
-                <dl className="metrics">
-                  {p.metrics.map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <ul className="tags">
-                  {p.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
         </section>
 
         <section id="about" className="section">
