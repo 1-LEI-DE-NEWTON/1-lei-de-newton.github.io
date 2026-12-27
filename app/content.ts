@@ -271,6 +271,16 @@ export const content: Record<Lang, Content> = {
           tags: ["Browser", "Mobile", "Desktop"],
           shots: ["/games/w-combate.webp", "/games/w-colecao.webp", "/games/w-expedicao.webp"],
         },
+        {
+          name: "Pivot Inc.",
+          url: "https://saacilabs.com/pivot-inc.html",
+          tagline: "Startup tycoon",
+          description:
+            "Start a company in a garage, hire the team, launch products and reach headquarters without running out of cash. The team keeps working while the game is closed. In Portuguese.",
+          metrics: [["Stages", "4"], ["Roles", "15"]],
+          tags: ["Browser", "Mobile", "Desktop"],
+          shots: ["/games/p-sala.webp", "/games/p-equipe.webp", "/games/p-carta.webp"],
+        },
       ],
     },
     about: {
@@ -501,6 +511,16 @@ export const content: Record<Lang, Content> = {
           metrics: [["Parceiros", "53"], ["Regiões", "5"]],
           tags: ["Navegador", "Celular", "Desktop"],
           shots: ["/games/w-combate.webp", "/games/w-colecao.webp", "/games/w-expedicao.webp"],
+        },
+        {
+          name: "Pivot Inc.",
+          url: "https://saacilabs.com/pivot-inc.html",
+          tagline: "Simulação de startup",
+          description:
+            "Abra uma startup na garagem, contrate a equipe, lance produtos e chegue à sede sem deixar o caixa zerar. A equipe trabalha até com o jogo fechado.",
+          metrics: [["Fases", "4"], ["Cargos", "15"]],
+          tags: ["Navegador", "Celular", "Desktop"],
+          shots: ["/games/p-sala.webp", "/games/p-equipe.webp", "/games/p-carta.webp"],
         },
       ],
     },
